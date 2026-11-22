@@ -22,6 +22,14 @@ application/xhtml+xml=org.mozilla.firefox.desktop
 application/x-extension-xhtml=org.mozilla.firefox.desktop
 application/x-extension-xht=org.mozilla.firefox.desktop
 image/tiff=swayimg.desktop
+x-scheme-handler/mailto=userapp-Thunderbird-6A1MZ3.desktop
+x-scheme-handler/mid=userapp-Thunderbird-6A1MZ3.desktop
+message/rfc822=userapp-Thunderbird-6A1MZ3.desktop
+x-scheme-handler/webcal=userapp-Thunderbird-S6QOZ3.desktop
+x-scheme-handler/webcals=userapp-Thunderbird-S6QOZ3.desktop
+text/calendar=userapp-Thunderbird-S6QOZ3.desktop
+application/x-extension-ics=userapp-Thunderbird-S6QOZ3.desktop
+x-scheme-handler/net.thunderbird=userapp-Thunderbird-ED7JZ3.desktop
 
 [Added Associations]
 x-scheme-handler/http=org.mozilla.firefox.desktop;
@@ -34,3 +42,11 @@ application/x-extension-shtml=org.mozilla.firefox.desktop;
 application/xhtml+xml=org.mozilla.firefox.desktop;
 application/x-extension-xhtml=org.mozilla.firefox.desktop;
 application/x-extension-xht=org.mozilla.firefox.desktop;
+x-scheme-handler/mailto=userapp-Thunderbird-6A1MZ3.desktop;
+x-scheme-handler/mid=userapp-Thunderbird-6A1MZ3.desktop;
+message/rfc822=userapp-Thunderbird-6A1MZ3.desktop;
+x-scheme-handler/webcal=userapp-Thunderbird-S6QOZ3.desktop;
+x-scheme-handler/webcals=userapp-Thunderbird-S6QOZ3.desktop;
+text/calendar=userapp-Thunderbird-S6QOZ3.desktop;
+application/x-extension-ics=userapp-Thunderbird-S6QOZ3.desktop;
+x-scheme-handler/net.thunderbird=userapp-Thunderbird-ED7JZ3.desktop;

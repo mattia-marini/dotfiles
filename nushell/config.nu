@@ -127,7 +127,7 @@ $env.config.color_config = ($env.config.color_config | merge {
 # from the Fish config; they are kept as-is for parity.
 # ---------------------------------------------------------------------------
 alias tree = eza --tree --level=2
-alias ls = eza --icons
+# alias ls = eza --icons
 alias emacs = emacsclient -c -a nvim
 
 def --env Cws [] { cd '/Users/mattia/Documents/c++_workspace' }

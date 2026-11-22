@@ -38,3 +38,14 @@ conf
 cd hypr
 nvim .
 exit
+ls
+conf
+cd nu
+cd nushell/
+ls
+iexit
+exit
+nvim .
+ls
+exi
+exit

@@ -5,8 +5,8 @@ set selection-clipboard clipboard
 # set font 'terminus 30'
 # set font "monospace regular 30"
 
-set scroll-step 25
-set scroll-hstep 15
+# set scroll-step 25
+# set scroll-hstep 15
 
 unmap q
 unmap [fullscreen] q

@@ -70,8 +70,8 @@ end)
 
 -- See https://wiki.hypr.land/Configuring/Advanced-and-Cool/Environment-variables/
 
-hl.env("XCURSOR_SIZE", "24")
-hl.env("HYPRCURSOR_SIZE", "24")
+-- hl.env("XCURSOR_SIZE", "24")
+-- hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("TERMINAL", "ghostty")
 
 
@@ -112,6 +112,10 @@ local theme = require("colors")
 -- io.close()
 
 hl.config({
+	-- Can turn on if the cursor is not visible
+	-- cursor = {
+	-- 	no_hardware_cursors = true
+	-- },
 
 	-- screencopy = {
 	--

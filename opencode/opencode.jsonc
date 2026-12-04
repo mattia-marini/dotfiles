@@ -16,6 +16,9 @@
 		// 	"git show*": "allow"
 		// },
 		"lsp": "allow"
-	}
+  },
+  "plugins": [
+    "@slkiser/opencode-quota"
+  ]
 	// "plugin": ["opencode-parser", "@mohak34/opencode-notifier@latest"]
 }

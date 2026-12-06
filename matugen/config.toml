@@ -29,11 +29,12 @@ post_hook = "pkill -SIGUSR2 waybar || true"
 [templates.kitty-colors]
 input_path = "./templates/kitty-colors.conf"
 output_path = "~/.cache/matugen_outputs/kitty-colors.conf"
-post_hook = "kitty @ load-config ~/.config/kitty/kitty.conf || true"
+post_hook = "pkill -USR1 kitty"
 
 [templates.kitty-fonts]
 input_path = "./templates/kitty-fonts.conf"
 output_path = "~/.cache/matugen_outputs/kitty-fonts.conf"
+post_hook = "pkill -USR1 kitty"
 # post_hook = "pkill -USR1 -x kitty"
 
 [templates.ghostty-colors]
@@ -95,7 +96,7 @@ output_path = '~/.cache/matugen_outputs/starship.toml'
 [templates.mako]
 input_path = "./templates/mako.conf"
 output_path = "~/.cache/matugen_outputs/mako.conf"
-post_hook = "makoctl reload"
+post_hook = "makoctl reload || true"
 
 [templates.hyprland-colors]
 input_path = "./templates/hyprland-colors.lua"

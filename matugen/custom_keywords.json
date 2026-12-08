@@ -14,6 +14,9 @@
 
 		"scaling": 1,
 		"border_thickness": 1,
-		"border_radius": 0
+		"border_radius": 0,
+
+		"gaps_out": 8,
+		"gaps_in": 4
 	}
 }

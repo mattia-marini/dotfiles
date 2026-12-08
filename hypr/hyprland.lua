@@ -138,8 +138,8 @@ hl.config({
 		force_zero_scaling = true
 	},
 	general = {
-		gaps_in          = 4,
-		gaps_out         = 8,
+		gaps_in          = theme.metrics.gaps_in,
+		gaps_out         = theme.metrics.gaps_out,
 
 		border_size      = theme.metrics.border_thickness,
 

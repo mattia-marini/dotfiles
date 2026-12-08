@@ -38,6 +38,8 @@ return {
 	-- Hyprland applies monitor scaling on its own, so it must use the base
 	-- values. Logical-pixel apps (Waybar, rofi, mako) multiply by `scaling`.
 	metrics                    = {
+		gaps_out         = {{ custom.gaps_out }},
+		gaps_in          = {{ custom.gaps_in }},
 		border_thickness = {{ custom.border_thickness }},
 		border_radius    = {{ custom.border_radius }},
 		scaling          = {{ custom.scaling }},

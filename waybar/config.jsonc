@@ -17,7 +17,6 @@
 	"modules-right": [
 		// "group/expand",
 		// "backlight",
-		// "custom/cava",
 		"network",
 		"bluetooth",
 		"cpu",
@@ -33,12 +32,6 @@
 			"*": 10
 		}
 	},
-	"cava": {
-		"input_delay": 2,
-		"actions": {
-			"on-click-right": "mode"
-		}
-	},
 	"backlight/slider": {
 		"min": 0,
 		"max": 100,
@@ -46,15 +39,6 @@
 		"device": "intel_backlight"
 	},
 
-	"custom/cava": {
-		"exec": "~/.config/waybar/scripts/cava.sh",
-		"exec-on-event": false,
-		"return-type": "json",
-		"escape": true,
-		"format": "{}",
-		"tooltip": false,
-		"on-click-right": "ghostty -e cava"
-	},
 	"mango/window": {
 		"format": "{title}",
 		"rewrite": {
@@ -126,7 +110,7 @@
 		"escape": true
 	},
 	"clock": {
-		"format": "{:%I:%M:%S %p} ",
+		"format": "{:%d/%m/%Y  %H:%M:%S} ",
 		"interval": 1,
 		"tooltip-format": "<tt>{calendar}</tt>",
 		"calendar": {

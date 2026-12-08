@@ -29,12 +29,12 @@ post_hook = "pkill -SIGUSR2 waybar || true"
 [templates.kitty-colors]
 input_path = "./templates/kitty-colors.conf"
 output_path = "~/.cache/matugen_outputs/kitty-colors.conf"
-post_hook = "pkill -USR1 kitty"
+post_hook = "pkill -USR1 kitty || true"
 
 [templates.kitty-fonts]
 input_path = "./templates/kitty-fonts.conf"
 output_path = "~/.cache/matugen_outputs/kitty-fonts.conf"
-post_hook = "pkill -USR1 kitty"
+post_hook = "pkill -USR1 kitty || true"
 # post_hook = "pkill -USR1 -x kitty"
 
 [templates.ghostty-colors]

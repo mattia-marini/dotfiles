@@ -322,7 +322,8 @@ hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu .. " -show drun"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-nvim --title=nvim -e nvim"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=nvim -e nvim"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=numbat -e numbat"))
 
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
 
@@ -454,7 +455,7 @@ hl.window_rule({
 
 hl.window_rule({
 	name    = "ghostty_floating_nvim",
-	match   = { class = ".*ghostty.floating-nvim.*" },
+	match   = { class = ".*ghostty.floating-center-big.*" },
 	opacity = "0.90 override",
 	size    = { "0.9*monitor_w", "0.9*monitor_h" },
 	float   = true,

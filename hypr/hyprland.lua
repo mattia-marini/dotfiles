@@ -323,7 +323,11 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu .. " -show drun"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
 hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=nvim -e nvim"))
-hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=numbat -e numbat"))
+hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("hex dictation toggle"))
+hl.bind( mainMod .. " + U", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=traduttui -e mise exec go -- traduttui"))
+hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=codex-chat -e $HOME/.bun/bin/codex --profile chat"))
+
+
 
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("killall -SIGUSR1 waybar"))
 

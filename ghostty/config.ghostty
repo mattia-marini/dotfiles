@@ -54,6 +54,9 @@
 window-padding-color = extend
 window-padding-balance = true
 
+# this avoids ctrl + enter putting ghostty in fullscreen mode, which should be a compositor-level shortcut anyway
+keybind = ctrl+enter=unbind
+
 # --- Migrated from kitty ---
 
 # Matugen-generated colors and fonts (same generator as kitty).

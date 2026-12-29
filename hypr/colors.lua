@@ -5,33 +5,33 @@
 -- Colors are Hyprland-ready rgba(RRGGBBAA) strings.
 
 return {
-	primary                    = "rgba(94CDF7FF)",
-	on_primary                 = "rgba(00344DFF)",
-	primary_container          = "rgba(004C6EFF)",
-	on_primary_container       = "rgba(C8E6FFFF)",
+	primary                    = "rgba(FFB2BAFF)",
+	on_primary                 = "rgba(561D26FF)",
+	primary_container          = "rgba(72333CFF)",
+	on_primary_container       = "rgba(FFD9DCFF)",
 
-	secondary                  = "rgba(B7C9D9FF)",
-	on_secondary               = "rgba(21323FFF)",
-	secondary_container        = "rgba(384956FF)",
-	on_secondary_container     = "rgba(D3E5F5FF)",
+	secondary                  = "rgba(E5BDC0FF)",
+	on_secondary               = "rgba(43292CFF)",
+	secondary_container        = "rgba(5C3F42FF)",
+	on_secondary_container     = "rgba(FFD9DCFF)",
 
-	tertiary                   = "rgba(CEC0E8FF)",
-	on_tertiary                = "rgba(352B4BFF)",
-	tertiary_container         = "rgba(4C4163FF)",
-	on_tertiary_container      = "rgba(EADDFFFF)",
+	tertiary                   = "rgba(E9BF8EFF)",
+	on_tertiary                = "rgba(442B06FF)",
+	tertiary_container         = "rgba(5D411BFF)",
+	on_tertiary_container      = "rgba(FFDDB6FF)",
 
 	error                      = "rgba(FFB4ABFF)",
 	on_error                   = "rgba(690005FF)",
 
-	background                 = "rgba(101417FF)",
-	on_background              = "rgba(DFE3E8FF)",
-	surface                    = "rgba(101417FF)",
-	on_surface                 = "rgba(DFE3E8FF)",
-	surface_variant            = "rgba(41474DFF)",
-	on_surface_variant         = "rgba(C1C7CEFF)",
+	background                 = "rgba(1A1112FF)",
+	on_background              = "rgba(F0DEDFFF)",
+	surface                    = "rgba(1A1112FF)",
+	on_surface                 = "rgba(F0DEDFFF)",
+	surface_variant            = "rgba(524344FF)",
+	on_surface_variant         = "rgba(D7C1C2FF)",
 
-	outline                    = "rgba(8B9198FF)",
-	outline_variant            = "rgba(41474DFF)",
+	outline                    = "rgba(9F8C8DFF)",
+	outline_variant            = "rgba(524344FF)",
 	shadow                     = "rgba(000000FF)",
 
 	-- Layout metrics (UNSCALED).

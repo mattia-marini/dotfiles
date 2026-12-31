@@ -319,14 +319,14 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + d", hl.dsp.exec_cmd("hex dictation toggle"))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + SPACE", hl.dsp.exec_cmd(menu .. " -show drun"))
 hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ action = "toggle", mode = "fullscreen" }))
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=nvim -e nvim"))
 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("hex dictation toggle"))
 hl.bind( mainMod .. " + U", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=traduttui -e mise exec go -- traduttui"))
 hl.bind(mainMod .. " + C", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=codex-chat -e $HOME/.bun/bin/codex --profile chat"))
+-- hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=nvim -e nvim"))
+hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("ghostty --class=com.ghostty.floating-center-big --title=numbat -e numbat"))
 
 
 
@@ -344,8 +344,18 @@ hl.bind("F2", hl.dsp.exec_cmd("hyprshot -m output -m active -o ~/Pictures/screen
 hl.bind("F3", hl.dsp.exec_cmd("hyprshot -m window -o ~/Pictures/screenshots/"))
 hl.bind("F4", hl.dsp.exec_cmd("hyprshot -m region -o ~/Pictures/screenshots/"))
 
-hl.bind(mainMod .. " + M",
-	hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd([[
+    zenity --question --title="Log out" \
+        --text="Log out of Hyprland?" \
+        --ok-label="Log out" --cancel-label="Cancel" &&
+    {
+        if command -v hyprshutdown >/dev/null 2>&1; then
+            hyprshutdown
+        else
+            hyprctl dispatch 'hl.dsp.exit()'
+        fi
+    }
+]]))
 
 hl.bind(mainMod .. " + SHIFT + M",
 	hl.dsp.exec_cmd("qylock-lock"))

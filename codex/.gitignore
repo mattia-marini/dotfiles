@@ -1,0 +1,12 @@
+# Keep local credentials, sessions, databases, and generated files out of Git.
+/*
+!/.gitignore
+!/config.toml
+!/*.config.toml
+!/AGENTS.md
+!/AGENTS.override.md
+!/agents/
+!/hooks.json
+!/rules/
+!/skills/
+/skills/.system/

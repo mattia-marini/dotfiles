@@ -5,33 +5,33 @@
 -- Colors are Hyprland-ready rgba(RRGGBBAA) strings.
 
 return {
-	primary                    = "rgba(97CCF9FF)",
-	on_primary                 = "rgba(003450FF)",
-	primary_container          = "rgba(024B71FF)",
-	on_primary_container       = "rgba(CBE6FFFF)",
+	primary                    = "rgba(94CDF7FF)",
+	on_primary                 = "rgba(00344DFF)",
+	primary_container          = "rgba(004C6EFF)",
+	on_primary_container       = "rgba(C8E6FFFF)",
 
-	secondary                  = "rgba(B8C8D9FF)",
-	on_secondary               = "rgba(22323FFF)",
-	secondary_container        = "rgba(394856FF)",
-	on_secondary_container     = "rgba(D4E4F6FF)",
+	secondary                  = "rgba(B7C9D9FF)",
+	on_secondary               = "rgba(21323FFF)",
+	secondary_container        = "rgba(384956FF)",
+	on_secondary_container     = "rgba(D3E5F5FF)",
 
-	tertiary                   = "rgba(D0BFE7FF)",
-	on_tertiary                = "rgba(362B4AFF)",
-	tertiary_container         = "rgba(4D4162FF)",
-	on_tertiary_container      = "rgba(ECDCFFFF)",
+	tertiary                   = "rgba(CEC0E8FF)",
+	on_tertiary                = "rgba(352B4BFF)",
+	tertiary_container         = "rgba(4C4163FF)",
+	on_tertiary_container      = "rgba(EADDFFFF)",
 
 	error                      = "rgba(FFB4ABFF)",
 	on_error                   = "rgba(690005FF)",
 
 	background                 = "rgba(101417FF)",
-	on_background              = "rgba(E0E3E8FF)",
+	on_background              = "rgba(DFE3E8FF)",
 	surface                    = "rgba(101417FF)",
-	on_surface                 = "rgba(E0E3E8FF)",
+	on_surface                 = "rgba(DFE3E8FF)",
 	surface_variant            = "rgba(41474DFF)",
 	on_surface_variant         = "rgba(C1C7CEFF)",
 
-	outline                    = "rgba(8B9198FF)",
-	outline_variant            = "rgba(41474DFF)",
+	outline                    = "rgba(9F8C8DFF)",
+	outline_variant            = "rgba(524344FF)",
 	shadow                     = "rgba(000000FF)",
 
 	-- Layout metrics (UNSCALED).

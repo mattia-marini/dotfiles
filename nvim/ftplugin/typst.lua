@@ -3,6 +3,7 @@ _G._typst_jobs = _G._typst_jobs or {}
 local jobs = _G._typst_jobs
 
 local scan_lines = 30
+local root_marker = ".typstroot"
 
 local function get_output_path(buf)
 	local name = vim.api.nvim_buf_get_name(buf)
@@ -18,36 +19,39 @@ end
 local function infer_root(buf)
 	local source = vim.api.nvim_buf_get_name(buf)
 	local source_dir = vim.fs.dirname(source)
-	local lines = vim.api.nvim_buf_get_lines(buf, 0, scan_lines, false)
 
-	for _, line in ipairs(lines) do
-		local path = line:match('^%s*#import%s+"([^"]+)"')
-
-		if path then
-			local imported = vim.fs.normalize(
-				vim.fs.joinpath(source_dir, path)
-			)
-
-			if vim.fn.filereadable(imported) == 1 then
-				local root = vim.fs.dirname(imported)
-
-				while root and root ~= "/" do
-					local rel = vim.fs.relpath(root, source)
-
-					if rel and rel ~= ".."
-					    and not vim.startswith(rel, "../") then
-						return root
-					end
-
-					root = vim.fs.dirname(root)
-				end
-
-				return "/"
+	for _, line in ipairs(vim.api.nvim_buf_get_lines(buf, 0, scan_lines, false)) do
+		local path = line:match("^%s*//!typstroot:%s*(.-)%s*$")
+		if path and path ~= "" then
+			if not vim.startswith(path, "/") and not vim.startswith(path, "~/") then
+				path = vim.fs.joinpath(source_dir, path)
 			end
+			return vim.fs.normalize(path, { expand_env = false })
 		end
 	end
 
+	local marker = vim.fs.find(root_marker, {
+		path = source_dir,
+		upward = true,
+		type = "file",
+	})[1]
+	if marker then
+		return vim.fs.dirname(marker)
+	end
+
 	return vim.fs.root(source, { ".git" }) or source_dir
+end
+
+local function compile_command(buf)
+	local source = vim.api.nvim_buf_get_name(buf)
+	if source == "" then
+		vim.notify("Save the Typst file first", vim.log.levels.ERROR)
+		return
+	end
+
+	local root = infer_root(buf)
+	local output = get_output_path(buf)
+	return { "typst", "compile", "--root", root, source, output }, root, output
 end
 
 local function close_watch_tab(state)
@@ -123,15 +127,10 @@ local function compile_toggle()
 		vim.cmd.write()
 	end
 
-	local source = vim.api.nvim_buf_get_name(buf)
-
-	if source == "" then
-		vim.notify("Save the Typst file first", vim.log.levels.ERROR)
+	local command, root, output = compile_command(buf)
+	if not command then
 		return
 	end
-
-	local root = infer_root(buf)
-	local output = get_output_path(buf)
 
 	local state = {}
 	jobs[buf] = state
@@ -155,11 +154,7 @@ local function compile_toggle()
 	end
 
 	-- Produce the first valid PDF before launching Zathura.
-	state.initial = vim.fn.jobstart({
-		"typst", "compile",
-		"--root", root,
-		source, output,
-	}, {
+	state.initial = vim.fn.jobstart(command, {
 		cwd = root,
 		on_exit = function(_, code)
 			vim.schedule(function()
@@ -212,11 +207,9 @@ local function compile_toggle()
 				vim.cmd("tabnew")
 				state.watch_tab = vim.api.nvim_get_current_tabpage()
 
-				state.watcher = vim.fn.jobstart({
-					"typst", "watch",
-					"--root", root,
-					source, output,
-				}, {
+				local watch_command = vim.list_slice(command)
+				watch_command[2] = "watch"
+				state.watcher = vim.fn.jobstart(watch_command, {
 					cwd = root,
 					term = true,
 					on_exit = function(_, watch_code)
@@ -279,6 +272,48 @@ vim.api.nvim_create_autocmd("BufUnload", {
 	callback = function()
 		stop(vim.api.nvim_get_current_buf())
 	end,
+})
+
+vim.api.nvim_buf_create_user_command(0, "TypstRoot", function(opts)
+	local buf = vim.api.nvim_get_current_buf()
+	local source = vim.api.nvim_buf_get_name(buf)
+	if source == "" then
+		vim.notify("Save the Typst file first", vim.log.levels.ERROR)
+		return
+	end
+
+	local source_dir = vim.fs.dirname(source)
+	local dir = opts.args == "" and source_dir or vim.fs.normalize(vim.fs.abspath(opts.args))
+	if not vim.fs.relpath(dir, source_dir) then
+		vim.notify("The Typst root must contain the document", vim.log.levels.ERROR)
+		return
+	end
+
+	local marker = vim.fs.joinpath(dir, root_marker)
+	-- Create an empty file without truncating an existing marker.
+	local fd, err, code = vim.uv.fs_open(marker, "wx", 420)
+	if not fd then
+		vim.notify(code == "EEXIST" and "Already exists: " .. marker or err, vim.log.levels.ERROR)
+		return
+	end
+	vim.uv.fs_close(fd)
+	vim.notify("Created " .. marker .. (jobs[buf] and ". Restart the watcher to apply." or ""))
+end, {
+	nargs = "?",
+	complete = "dir",
+	desc = "Create .typstroot in the given directory or the document's directory",
+})
+
+vim.api.nvim_buf_create_user_command(0, "TypstCompileCommand", function()
+	local command = compile_command(vim.api.nvim_get_current_buf())
+	if command then
+		local escaped = vim.tbl_map(function(arg)
+			return arg:match("^[%w_./-]+$") and arg or vim.fn.shellescape(arg)
+		end, command)
+		vim.api.nvim_echo({ { table.concat(escaped, " ") } }, true, {})
+	end
+end, {
+	desc = "Print the Typst compilation command",
 })
 
 vim.api.nvim_buf_create_user_command(0, "CompileToggle", compile_toggle, {

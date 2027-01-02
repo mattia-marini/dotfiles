@@ -8,28 +8,28 @@
         "surface_variant": "#41474d",
         "on_surface_variant": "#c1c7ce",
 
-        "primary": "#97ccf9",
-        "on_primary": "#003450",
-        "primary_container": "#024b71",
-        "on_primary_container": "#cbe6ff",
+        "primary": "#ffb2ba",
+        "on_primary": "#561d26",
+        "primary_container": "#72333c",
+        "on_primary_container": "#ffd9dc",
 
-        "secondary": "#b8c8d9",
-        "on_secondary": "#22323f",
-        "secondary_container": "#394856",
-        "on_secondary_container": "#d4e4f6",
+        "secondary": "#b7c9d9",
+        "on_secondary": "#21323f",
+        "secondary_container": "#384956",
+        "on_secondary_container": "#d3e5f5",
 
-        "tertiary": "#d0bfe7",
-        "on_tertiary": "#362b4a",
-        "tertiary_container": "#4d4162",
-        "on_tertiary_container": "#ecdcff",
+        "tertiary": "#cec0e8",
+        "on_tertiary": "#352b4b",
+        "tertiary_container": "#4c4163",
+        "on_tertiary_container": "#eaddff",
 
         "error": "#ffb4ab",
         "on_error": "#690005",
         "error_container": "#93000a",
         "on_error_container": "#ffdad6",
 
-        "outline": "#8b9198",
-        "outline_variant": "#41474d"
+        "outline": "#9f8c8d",
+        "outline_variant": "#524344"
     },
     "theme": {
         "primary": "primary",

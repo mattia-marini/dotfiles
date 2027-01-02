@@ -4,6 +4,8 @@ if test -f $config_dir/system.fish
     source $config_dir/system.fish
 end
 
+set -q CODEX_HOME; or set -gx CODEX_HOME "$HOME/.config/codex"
+
 # Setup LuaRocks path
 # eval (luarocks path)
 

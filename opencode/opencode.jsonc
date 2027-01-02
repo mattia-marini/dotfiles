@@ -19,6 +19,12 @@
   },
   "plugins": [
     "@slkiser/opencode-quota"
-  ]
+  ],
+  "provider": {
+    // Detected opencode-go authentication; opencode-quota added this global provider declaration.
+    "opencode-go": {},
+    // Detected opencode authentication; opencode-quota added this global provider declaration.
+    "opencode": {}
+  }
 	// "plugin": ["opencode-parser", "@mohak34/opencode-notifier@latest"]
 }
